@@ -10,7 +10,7 @@ const GameUI = ({ currentWord, level, score, theme, onBackToMenu, onToggleCamera
   // Timer logic
   useEffect(() => {
     if (timeLeft <= 0) return; // Stop timer when it reaches 0
-    
+
     const timer = setInterval(() => {
       updateTime(Math.max(0, timeLeft - 1)); // Ensure it doesn't go below 0
     }, 1000);
@@ -50,166 +50,181 @@ const GameUI = ({ currentWord, level, score, theme, onBackToMenu, onToggleCamera
   return (
     <div className="absolute inset-0 pointer-events-none">
       {/* Top bar */}
-      <div className="absolute top-0 left-0 right-0 p-4 bg-gradient-to-b from-black to-transparent">
-        <div className="flex justify-between items-center text-white">
-          {/* Level and theme */}
-          <div className="flex items-center space-x-4">
-            <div className="bg-white bg-opacity-20 rounded-lg px-4 py-2">
-              <span className="text-sm font-medium">Niveau {level}</span>
-            </div>
-            <div className="bg-white bg-opacity-20 rounded-lg px-4 py-2">
-              <span className="text-sm font-medium capitalize">{theme}</span>
-            </div>
+      <div className="absolute top-0 left-0 right-0 p-6 flex justify-between items-start z-10">
+        <div className="flex gap-4">
+          {/* Level Badge */}
+          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-6 py-3 text-white shadow-lg">
+            <div className="text-xs text-blue-200 uppercase tracking-wider font-bold">Level</div>
+            <div className="text-2xl font-black">{level}</div>
           </div>
 
-          {/* Score */}
-          <div className="bg-yellow-500 bg-opacity-20 rounded-lg px-4 py-2">
-            <span className="text-lg font-bold">🏆 {score}</span>
+          {/* Theme Badge */}
+          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-6 py-3 text-white shadow-lg">
+            <div className="text-xs text-purple-200 uppercase tracking-wider font-bold">Theme</div>
+            <div className="text-xl font-bold capitalize">{theme}</div>
+          </div>
+        </div>
+
+        <div className="flex gap-4">
+          {/* Score Badge */}
+          <div className="bg-yellow-500/20 backdrop-blur-md border border-yellow-500/30 rounded-2xl px-6 py-3 text-white shadow-lg">
+            <div className="text-xs text-yellow-200 uppercase tracking-wider font-bold">Score</div>
+            <div className="text-2xl font-black text-yellow-400">{score}</div>
           </div>
 
-          {/* Menu and camera buttons */}
-          <div className="flex items-center gap-2">
+          {/* Controls */}
+          <div className="flex flex-col gap-2 pointer-events-auto">
             <button
               onClick={onBackToMenu}
-              className="bg-red-500 bg-opacity-20 hover:bg-opacity-40 rounded-lg px-4 py-2 pointer-events-auto transition-all duration-300"
+              className="bg-red-500/20 hover:bg-red-500/40 backdrop-blur-md border border-red-500/30 rounded-xl px-4 py-2 text-white transition-all"
             >
-              <span className="text-sm font-medium">Menu</span>
+              Exit
             </button>
             {onToggleCamera && (
               <button
                 onClick={onToggleCamera}
-                className="bg-blue-500 bg-opacity-20 hover:bg-opacity-40 rounded-lg px-4 py-2 pointer-events-auto transition-all duration-300"
-                aria-label="Basculer l'aperçu de la caméra"
+                className="bg-blue-500/20 hover:bg-blue-500/40 backdrop-blur-md border border-blue-500/30 rounded-xl px-4 py-2 text-white transition-all"
               >
-                📷 Caméra
+                📷 Cam
               </button>
             )}
           </div>
         </div>
-
-        {/* Timer */}
-        <div className="mt-4">
-          <div className="bg-white bg-opacity-20 rounded-full h-2 overflow-hidden">
-            <div 
-              className={`h-full transition-all duration-1000 ${
-                timeProgress > 30 ? 'bg-green-500' : 
-                timeProgress > 10 ? 'bg-yellow-500' : 'bg-red-500'
-              }`}
-              style={{ width: `${timeProgress}%` }}
-            />
-          </div>
-          <div className="text-center mt-1 text-white text-sm">
-            Temps restant: {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
-          </div>
-        </div>
       </div>
 
-      {/* Center content */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-center">
-          {/* Word hint */}
-          <div className="bg-white bg-opacity-90 rounded-xl p-6 mb-8 shadow-2xl">
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">Forme le mot :</h2>
-            <div className="text-4xl font-bold text-blue-600 mb-4">{currentWord}</div>
-            
-            {/* Hint toggle */}
+      {/* Timer Bar */}
+      <div className="absolute top-0 left-0 right-0 h-2 bg-gray-800/50">
+        <motion.div
+          className="h-full bg-gradient-to-r from-green-400 to-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+          initial={{ width: '100%' }}
+          animate={{ width: `${timeProgress}%` }}
+          transition={{ duration: 1, ease: "linear" }}
+        />
+      </div>
+
+      {/* Right Sidebar - Glassmorphism */}
+      <div className="absolute top-32 right-6 w-80 flex flex-col gap-4">
+        {/* Target Word Card */}
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-white/80 font-bold uppercase tracking-wider text-sm">Target Word</h3>
             <button
               onClick={() => setShowHint(!showHint)}
-              className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg pointer-events-auto transition-all duration-300"
+              className="pointer-events-auto text-yellow-400 hover:text-yellow-300 transition-colors"
             >
-              {showHint ? 'Cacher' : 'Voir'} l'indice
+              💡 Hint
             </button>
-            
+          </div>
+
+          <div className="text-center mb-6">
+            <div className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-purple-300 drop-shadow-sm tracking-widest">
+              {currentWord}
+            </div>
             {showHint && (
-              <div className="mt-4 p-4 bg-yellow-100 rounded-lg">
-                <p className="text-gray-700">{hint}</p>
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-3 text-sm text-white/80 bg-white/5 rounded-lg p-3 border border-white/10"
+              >
+                {hint}
+              </motion.div>
             )}
           </div>
 
-          {/* Progress */}
-          <div className="bg-white bg-opacity-90 rounded-xl p-4 shadow-2xl">
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">Progression</h3>
-            <div className="bg-gray-200 rounded-full h-4 overflow-hidden">
-              <div 
-                className="h-full bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-500"
-                style={{ width: `${progress}%` }}
+          {/* Progress Bar */}
+          <div className="space-y-2">
+            <div className="flex justify-between text-xs text-white/60 font-medium">
+              <span>Progress</span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+            <div className="h-3 bg-black/30 rounded-full overflow-hidden backdrop-blur-sm">
+              <motion.div
+                className="h-full bg-gradient-to-r from-blue-400 to-purple-500"
+                animate={{ width: `${progress}%` }}
+                transition={{ type: "spring", stiffness: 50 }}
               />
             </div>
-            <div className="mt-2 text-center">
-              <span className="text-lg font-bold text-gray-700">
-                {assembledWord || '...'} ({assembledWord.length}/{currentWord?.length || 0})
+            <div className="text-center mt-2">
+              <span className="text-2xl font-bold text-white tracking-widest">
+                {assembledWord || <span className="opacity-30">...</span>}
               </span>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom instructions + calibration */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-        <div className="bg-white bg-opacity-20 rounded-xl p-4 text-white text-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <div className="flex items-center justify-center space-x-2">
-              <span className="text-2xl">👋</span>
-              <span>Montre ta main</span>
-            </div>
-            <div className="flex items-center justify-center space-x-2">
-              <span className="text-2xl">👆</span>
-              <span>Pointe vers les lettres</span>
-            </div>
-            <div className="flex items-center justify-center space-x-2">
-              <span className="text-2xl">⏱️</span>
-              <span>Garde le doigt près pour sélectionner</span>
-            </div>
-          </div>
-          <div className="mt-3 text-xs opacity-80">
-            Astuce: Éloigne-toi de l'écran et assure-toi d'avoir un bon éclairage pour une détection plus précise.
-          </div>
+        {/* Hand Tracking Status */}
+        <div className={`
+          rounded-2xl p-4 backdrop-blur-md border transition-colors duration-300 flex items-center gap-3
+          ${isHandDetected
+            ? 'bg-green-500/10 border-green-500/30 text-green-200'
+            : 'bg-red-500/10 border-red-500/30 text-red-200'}
+        `}>
+          <div className={`w-3 h-3 rounded-full ${isHandDetected ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`} />
+          <span className="font-medium text-sm">
+            {isHandDetected ? 'Hand Detected' : 'Show Hand to Play'}
+          </span>
         </div>
       </div>
 
-      {/* Hand tracking status */}
-      <div className="absolute bottom-4 right-4">
-        <div className={`px-3 py-2 rounded-lg text-sm font-medium ${
-          isHandDetected 
-            ? 'bg-green-500 bg-opacity-20 text-green-300' 
-            : 'bg-red-500 bg-opacity-20 text-red-300'
-        }`}>
-          <span className="inline-block w-2 h-2 rounded-full mr-2 bg-current"></span>
-          {isHandDetected ? 'Main détectée' : 'Recherche de main...'}
+      {/* Bottom Instructions */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center">
+        <div className="bg-black/40 backdrop-blur-md border border-white/10 rounded-full px-8 py-3 text-white/80 text-sm font-medium shadow-xl">
+          👋 Use your index finger to select letters • Pinch or dwell to confirm
         </div>
       </div>
 
-      {/* Success animation overlay */}
-      {assembledWord === currentWord && assembledWord.length > 0 && (
-        <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-          <div className="bg-white rounded-xl p-8 text-center shadow-2xl animate-pulse">
-            <div className="text-6xl mb-4">🎉</div>
-            <h2 className="text-3xl font-bold text-green-600 mb-2">Bravo !</h2>
-            <p className="text-lg text-gray-700">Tu as formé le mot "{currentWord}" !</p>
-            <div className="mt-4 text-2xl font-bold text-yellow-600">
-              +{(currentWord?.length || 0) * 10 + level * 5} points
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Time's up overlay */}
-      {timeLeft === 0 && (
-        <div className="absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center">
-          <div className="bg-white rounded-xl p-8 text-center shadow-2xl">
-            <div className="text-6xl mb-4">⏰</div>
-            <h2 className="text-3xl font-bold text-red-600 mb-2">Temps écoulé !</h2>
-            <p className="text-lg text-gray-700 mb-4">Le mot était "{currentWord}"</p>
-            <button
-              onClick={onBackToMenu}
-              className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg pointer-events-auto transition-all duration-300"
+      {/* Success Overlay */}
+      <AnimatePresence>
+        {assembledWord === currentWord && assembledWord.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50"
+          >
+            <motion.div
+              initial={{ scale: 0.5, y: 50 }}
+              animate={{ scale: 1, y: 0 }}
+              className="bg-gradient-to-br from-blue-600/90 to-purple-600/90 p-1 rounded-3xl shadow-2xl"
             >
-              Retour au menu
-            </button>
-          </div>
-        </div>
-      )}
+              <div className="bg-gray-900/90 rounded-[22px] p-12 text-center backdrop-blur-xl">
+                <motion.div
+                  animate={{ rotate: [0, 10, -10, 0] }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-8xl mb-6"
+                >
+                  🎉
+                </motion.div>
+                <h2 className="text-5xl font-black text-white mb-2 tracking-tight">
+                  AWESOME!
+                </h2>
+                <p className="text-xl text-blue-200 mb-8 font-light">
+                  You spelled <span className="font-bold text-white">"{currentWord}"</span>
+                </p>
+
+                {/* Stars Animation */}
+                <div className="flex justify-center gap-4 mb-8">
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: 0.5 + i * 0.2, type: "spring" }}
+                      className="text-6xl text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.6)]"
+                    >
+                      ⭐
+                    </motion.div>
+                  ))}
+                </div>
+
+                <div className="text-2xl font-bold text-white bg-white/10 rounded-xl py-3 px-8 inline-block">
+                  +{score} Points
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

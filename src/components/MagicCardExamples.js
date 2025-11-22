@@ -1,7 +1,10 @@
+import EliteCard from './EliteCard';
+
 import React from 'react';
 import { MagicCard } from './MagicCard';
 
 const videoSrc = "/testDubai.mp4";
+const videoSrcAlt = "/testDubai.mp4";
 
 // Example themes
 const oceanTheme = {
@@ -188,6 +191,51 @@ export const MagicCardExamples = () => {
           />
         </div>
 
+        {/* Cosmic Robot Card */}
+        <div>
+          <h2>Cosmic Intelligence</h2>
+          <MagicCard
+            style={{ cursor: 'pointer' }}
+            title="Cosmic Robot"
+            subtitle="Exploring the digital universe\nwith advanced AI technology"
+            titleColor="#ffffff"
+            subtitleColor="#ffffff"
+            weather="raining"
+            backgroundVideo={videoSrcAlt}
+            backgroundVideoAutoPlay={true}
+            backgroundVideoMuted={true}
+            backgroundVideoLoop={true}
+            backgroundVideoControls={false}
+            location="Digital Space"
+            artifacts={[
+              {
+                icon: (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                  </svg>
+                ),
+                title: "Neural Core",
+                subtitle: "Quantum Processing",
+                description: "Advanced AI architecture with infinite processing capabilities.",
+                stats: [
+                  { icon: (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                  ), value: "∞" },
+                  { icon: (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                    </svg>
+                  ), value: "Elite" }
+                ],
+                cta: "Explore"
+              }
+            ]}
+          />
+        </div>
+
         {/* Ocean Theme */}
         <div>
           <h2>Ocean Adventure</h2>
@@ -349,6 +397,151 @@ export const MagicCardExamples = () => {
             }
           ]}
         />
+      </div>
+
+      {/* Elite Card Examples */}
+      <div style={{ marginTop: '80px', borderTop: '2px solid #d4af37', paddingTop: '40px' }}>
+        <h1 style={{ textAlign: 'center', marginBottom: '20px', color: '#1f2937', fontFamily: 'Playfair Display, serif' }}>
+          ✨ Elite Premium Card Collection
+        </h1>
+        <p style={{ textAlign: 'center', marginBottom: '60px', color: '#6b7280', maxWidth: '600px', margin: '0 auto 60px' }}>
+          Ultra-premium card designs with sophisticated animations, parallax effects, and luxury aesthetics perfect for high-end product showcases and exclusive offerings.
+        </p>
+        
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', 
+          gap: '60px',
+          justifyItems: 'center'
+        }}>
+          
+          {/* Default Elite Card - Luxury Watch */}
+          <div>
+            <h2 style={{ marginBottom: '20px' }}>Luxury Timepiece</h2>
+            <EliteCard
+              title="Royal Collection"
+              subtitle="Swiss Craftsmanship"
+              price="$12,500"
+              description="Hand-assembled mechanical masterpiece featuring 18k gold, sapphire crystal, and perpetual calendar complications."
+              features={[
+                "Swiss Movement",
+                "18k Gold Case",
+                "Sapphire Crystal",
+                "50m Water Resistant"
+              ]}
+              badge="Limited"
+              imageUrl="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&h=1200&fit=crop"
+              ctaText="Reserve Now"
+              accentColor="#d4af37"
+            />
+          </div>
+
+          {/* Premium Automotive */}
+          <div>
+            <h2 style={{ marginBottom: '20px' }}>Automotive Excellence</h2>
+            <EliteCard
+              title="Continental GT"
+              subtitle="Bentley Motors"
+              price="$225,000"
+              description="The pinnacle of British luxury and performance. Hand-crafted interiors meet cutting-edge engineering."
+              features={[
+                "626 HP W12 Engine",
+                "0-60 in 3.6s",
+                "Mulliner Interior",
+                "Touring Specification"
+              ]}
+              badge="2024"
+              imageUrl="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=800&h=1200&fit=crop"
+              ctaText="Schedule Test Drive"
+              accentColor="#c9a961"
+            />
+          </div>
+
+          {/* Real Estate Luxury */}
+          <div>
+            <h2 style={{ marginBottom: '20px' }}>Penthouse Collection</h2>
+            <EliteCard
+              title="Sky Residence"
+              subtitle="Manhattan Views"
+              price="$18.5M"
+              description="Crown jewel of architectural excellence. Panoramic city views from your private 5,000 sq ft sanctuary in the clouds."
+              features={[
+                "5,000 Sq Ft",
+                "360° Views",
+                "Private Terrace",
+                "Smart Home"
+              ]}
+              badge="Exclusive"
+              imageUrl="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=1200&fit=crop"
+              ctaText="Private Showing"
+              accentColor="#b8965f"
+            />
+          </div>
+
+          {/* Fashion & Jewelry */}
+          <div>
+            <h2 style={{ marginBottom: '20px' }}>Haute Couture</h2>
+            <EliteCard
+              title="Diamond Collection"
+              subtitle="Tiffany & Co."
+              price="$45,000"
+              description="Exquisite craftsmanship meets timeless elegance. Each piece tells a story of unparalleled beauty and sophistication."
+              features={[
+                "Conflict-Free",
+                "Certified Diamonds",
+                "Platinum Setting",
+                "Lifetime Warranty"
+              ]}
+              badge="Heritage"
+              imageUrl="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=1200&fit=crop"
+              ctaText="Book Appointment"
+              accentColor="#daa520"
+            />
+          </div>
+
+          {/* Travel & Experiences */}
+          <div>
+            <h2 style={{ marginBottom: '20px' }}>Exclusive Getaway</h2>
+            <EliteCard
+              title="Maldives Sanctuary"
+              subtitle="Private Island"
+              price="$25,000/night"
+              description="Your own island paradise. Overwater villa with personal chef, yacht, and spa services in the world's most beautiful waters."
+              features={[
+                "Private Butler",
+                "Chef's Table",
+                "Yacht Access",
+                "Spa & Wellness"
+              ]}
+              badge="Ultra Luxury"
+              imageUrl="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&h=1200&fit=crop"
+              ctaText="Inquire Now"
+              accentColor="#c5a572"
+            />
+          </div>
+
+          {/* Art & Collectibles */}
+          <div>
+            <h2 style={{ marginBottom: '20px' }}>Fine Art Acquisition</h2>
+            <EliteCard
+              title="Contemporary Masters"
+              subtitle="Gallery Collection"
+              price="$2.8M"
+              description="Investment-grade contemporary artwork by internationally acclaimed artists. Certified provenance and museum-quality pieces."
+              features={[
+                "Authenticated",
+                "Museum Quality",
+                "Insured Shipping",
+                "Investment Grade"
+              ]}
+              badge="Collector"
+              imageUrl="https://images.unsplash.com/photo-1536924940846-227afb31e2a5?w=800&h=1200&fit=crop"
+              ctaText="View Collection"
+              accentColor="#cfb87c"
+            />
+          </div>
+
+        </div>
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ const HandTracker = () => {
           await new Promise((resolve) => {
             video.onloadedmetadata = () => resolve();
           });
-          try { await video.play(); } catch (_) {}
+          try { await video.play(); } catch (_) { }
           detect();
         } else {
           console.error('getUserMedia not supported in this browser');
@@ -77,7 +77,7 @@ const HandTracker = () => {
   }, [updateHandLandmarks, setHandDetected]);
 
   return (
-    <div style={{ position: 'absolute', top: 12, left: 12, pointerEvents: 'auto', zIndex: 10 }}>
+    <div style={{ position: 'absolute', bottom: 100, right: 20, pointerEvents: 'auto', zIndex: 40 }}>
       {showPreview && (
         <video
           ref={videoRef}

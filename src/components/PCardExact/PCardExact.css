@@ -1,0 +1,421 @@
+/* PCardExact Component Styles */
+
+.swiper-slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition-property: transform;
+}
+
+.swiper-slide.slider-2_swiper-slide {
+  width: 18.75rem;
+  margin-right: 1.25rem;
+}
+
+.slider-2_item-card {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  color: var(--white, #ffffff);
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 1.25vw;
+  text-decoration: none;
+  display: flex;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.slider-2_item-card:hover {
+  transform: translateY(-5px);
+}
+
+.slider-2_card-top {
+  z-index: 2;
+  grid-column-gap: 0px;
+  grid-row-gap: 2rem;
+  flex-direction: column;
+  flex: 1;
+  align-items: stretch;
+  display: flex;
+  position: relative;
+}
+
+.slider-2_card-top.is-caravan-motorise-slider {
+  grid-row-gap: 1rem;
+}
+
+.slider-2_card-image-info-wrapper {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  flex-direction: column;
+  display: flex;
+}
+
+.slider-2_image-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1;
+  border-radius: 8px 8px 0 0;
+}
+
+.slider-2_image-mask {
+  z-index: 2;
+  background-image: url("https://cdn.prod.website-files.com/650478fbd32707701e101c64/65159eb82d5428c09550346a_background1.webp");
+  background-position: 0 0;
+  background-size: cover;
+  height: 100%;
+  margin-bottom: -3px;
+  padding-bottom: 50%;
+  display: block;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px 8px 0 0;
+}
+
+.slider-2_image-mask.is-cards {
+  background-image: none;
+  margin-bottom: 0;
+}
+
+.slider-2_model-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: transform 0.3s ease;
+  background-color: #f5f5f5;
+  border-radius: 8px 8px 0 0;
+}
+
+.slider-2_model-image:hover {
+  transform: scale(1.05);
+}
+
+.slider-2_model-image.is-active {
+  z-index: 1;
+}
+
+.slider-2_card-grid {
+  grid-column-gap: 1px;
+  grid-row-gap: 1px;
+  border-right: 1px solid var(--white, #ffffff);
+  border-bottom: 1px solid var(--white, #ffffff);
+  border-left: 1px solid var(--white, #ffffff);
+  background-color: var(--white-smoke, #f5f5f5);
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-auto-columns: 1fr;
+  margin-top: -1px;
+  display: grid;
+}
+
+.slider-2_card-grid-item {
+  grid-column-gap: .25rem;
+  grid-row-gap: .25rem;
+  text-transform: uppercase;
+  justify-content: center;
+  align-items: center;
+  padding: .5rem .75rem;
+  font-family: 'Molde Condensed', sans-serif;
+  font-size: 1.5vw;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  position: relative;
+  overflow: clip;
+  min-height: 3rem;
+}
+
+.slider-2_card-grid-item.is-caravane-motorise-slider {
+  flex-direction: column;
+  font-size: .75rem;
+  padding: .5rem;
+}
+
+.slider-2_card-grid-item-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--theme-color, #758d72);
+}
+
+.slider-2_card-grid-item-bg {
+  background-color: var(--bg-color, #f4f1e7);
+  border: 1px solid var(--white, #ffffff);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0%;
+  transition: opacity 0.3s ease;
+}
+
+.slider-2_card-grid-item-bg.is-active {
+  opacity: 0.9;
+}
+
+.slider-2_card-grid-item:hover .slider-2_card-grid-item-bg {
+  opacity: 1;
+}
+
+.z-index-1 {
+  z-index: 1;
+  color: var(--theme-color, #758d72);
+}
+
+.z-index-2 {
+  z-index: 2;
+  color: var(--theme-color, #758d72);
+}
+
+.slider-2_text-wrapper {
+  grid-column-gap: 0rem;
+  grid-row-gap: 1rem;
+  flex-direction: column;
+  display: flex;
+}
+
+.slider-2_text-wrapper.is-caravan-motorise-slider {
+  grid-row-gap: .5rem;
+}
+
+.slider-2_card-heading {
+  color: var(--white, #ffffff);
+  margin-top: 0rem;
+  margin-bottom: 0rem;
+  font-family: 'Molde Condensed', sans-serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.slider-2_price-wrapper {
+  grid-column-gap: .25rem;
+  grid-row-gap: 0rem;
+  flex-direction: column;
+  display: flex;
+}
+
+.slider-2_price-text {
+  color: var(--white, #ffffff);
+  font-family: 'Molde Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.slider-2_card-badge-wrapper {
+  width: 3rem;
+  height: 3rem;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.badge-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hide-on-load {
+  display: none;
+}
+
+.slider-2_card-buttom-wrapper {
+  z-index: 2;
+  margin-top: 1rem;
+  position: relative;
+}
+
+.button {
+  grid-column-gap: .5rem;
+  grid-row-gap: .5rem;
+  border: 1px solid transparent;
+  background-color: var(--theme-color, #758d72);
+  color: var(--white, #ffffff);
+  text-align: center;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  padding: .75rem 1.5rem;
+  font-family: 'Molde Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all .3s;
+  display: flex;
+  border-radius: 4px;
+}
+
+.button.is-white {
+  border-color: var(--theme-color, #758d72);
+  background-color: var(--white, #ffffff);
+  color: var(--theme-color, #758d72);
+}
+
+.button.is-white:hover {
+  background-color: var(--theme-color, #758d72);
+  color: var(--white, #ffffff);
+}
+
+.button.is-caravan-motorise-slider {
+  padding: .5rem 1rem;
+  font-size: .875rem;
+}
+
+.button_arrow-icon {
+  width: 1.5rem;
+  height: .75rem;
+  transition: transform .3s;
+}
+
+.button_arrow-icon.is-active {
+  transform: translateX(0);
+}
+
+.button:hover .button_arrow-icon {
+  transform: translateX(4px);
+}
+
+.slider-2_cards-background {
+  color: var(--sea-green, #758d72);
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  transition: filter .3s;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.slider-2_cards-background.is-active {
+  filter: brightness(90%);
+}
+
+.slider-2_card-background-shape {
+  flex-direction: column;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.slider-2_background-center {
+  flex: 1;
+  margin-top: -2px;
+  margin-bottom: -2px;
+  position: relative;
+}
+
+.slider-2_card-background-fill-shape {
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  display: block;
+  position: absolute;
+  inset: 0%;
+}
+
+.w-embed {
+  display: block;
+}
+
+.w-inline-block {
+  max-width: 100%;
+  display: inline-block;
+}
+
+.w-dyn-item {
+  position: relative;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 991px) {
+  .slider-2_card-grid-item {
+    font-size: 1rem;
+  }
+  
+  .slider-2_card-grid-item.is-caravane-motorise-slider {
+    font-size: 0.625rem;
+    padding: 0.375rem;
+  }
+  
+  .slider-2_card-heading {
+    font-size: 1.5rem;
+  }
+
+  .slider-2_image-mask {
+    padding-bottom: 55%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .slider-2_item-card {
+    padding: 1rem;
+  }
+  
+  .slider-2_card-grid-item {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.5rem;
+  }
+  
+  .slider-2_card-grid-item.is-caravane-motorise-slider {
+    font-size: 0.5rem;
+    padding: 0.25rem;
+  }
+  
+  .slider-2_card-heading {
+    font-size: 1.25rem;
+  }
+  
+  .slider-2_price-text {
+    font-size: 0.875rem;
+  }
+
+  .slider-2_image-mask {
+    padding-bottom: 60%;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .swiper-slide.slider-2_swiper-slide {
+    width: 16rem;
+    margin-right: 1rem;
+  }
+  
+  .slider-2_item-card {
+    padding: 0.75rem;
+  }
+  
+  .slider-2_card-grid-item {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.375rem;
+    min-height: 2.5rem;
+  }
+  
+  .slider-2_card-grid-item-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .slider-2_image-mask {
+    padding-bottom: 65%;
+  }
+
+  .slider-2_model-image {
+    border-radius: 8px 8px 0 0;
+  }
+}

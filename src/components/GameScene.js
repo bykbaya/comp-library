@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Text, Center } from '@react-three/drei';
+import { Text, Center, RoundedBox, Environment, Float } from '@react-three/drei';
 import { Vector3 } from 'three';
 import * as THREE from 'three';
 import { useGame } from '../contexts/GameContext';
@@ -21,13 +21,15 @@ const Sparkle = ({ position }) => {
     if (life > 0) {
       setLife(life - delta * 1.5);
       ref.current.scale.setScalar(life);
+      ref.current.rotation.x += delta * 5;
+      ref.current.rotation.y += delta * 5;
     }
   });
 
   return life > 0 ? (
     <mesh ref={ref} position={position}>
-      <sphereGeometry args={[0.1, 16, 16]} />
-      <meshBasicMaterial color="gold" transparent opacity={life} />
+      <octahedronGeometry args={[0.15, 0]} />
+      <meshStandardMaterial color="#ffd700" emissive="#ffaa00" emissiveIntensity={2} toneMapped={false} />
     </mesh>
   ) : null;
 };
@@ -42,10 +44,13 @@ const Letter = ({ letter, position, hovered, isSelected, isInAssembly, theme, dw
   useFrame((state, delta) => {
     if (!meshRef.current) return;
     // Gentle floating
-    meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime + position[0]) * 0.12;
+    if (!isInAssembly) {
+      meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 2 + position[0]) * 0.1;
+      meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime + position[0]) * 0.05;
+    }
 
     // Scale feedback
-    const target = isInAssembly ? 1.0 : isSelected ? 1.25 : hovered ? 1.12 : 1.0;
+    const target = isInAssembly ? 1.0 : isSelected ? 1.25 : hovered ? 1.15 : 1.0;
     const s = meshRef.current.scale.x + (target - meshRef.current.scale.x) * Math.min(1, 8 * delta);
     meshRef.current.scale.setScalar(s);
 
@@ -53,8 +58,9 @@ const Letter = ({ letter, position, hovered, isSelected, isInAssembly, theme, dw
     if (ringRef.current) {
       ringRef.current.visible = hovered && !isInAssembly;
       if (hovered) {
-        const pulse = 1 + Math.sin(state.clock.elapsedTime * 6) * 0.06;
+        const pulse = 1 + Math.sin(state.clock.elapsedTime * 10) * 0.1;
         ringRef.current.scale.set(pulse, pulse, pulse);
+        ringRef.current.rotation.z -= delta;
       }
     }
 
@@ -62,10 +68,10 @@ const Letter = ({ letter, position, hovered, isSelected, isInAssembly, theme, dw
     if (progressRingRef.current) {
       progressRingRef.current.visible = hovered && !isInAssembly && dwellProgress > 0;
       if (hovered && dwellProgress > 0) {
-        // Update the ring geometry to show progress
         const angle = (dwellProgress / 100) * Math.PI * 2;
         progressRingRef.current.geometry.dispose();
-        progressRingRef.current.geometry = new THREE.RingGeometry(1.1, 1.2, 32, 1, 0, angle);
+        progressRingRef.current.geometry = new THREE.RingGeometry(1.2, 1.35, 64, 1, 0, angle);
+        progressRingRef.current.rotation.z = -Math.PI / 2;
       }
     }
   });
@@ -73,27 +79,44 @@ const Letter = ({ letter, position, hovered, isSelected, isInAssembly, theme, dw
   return (
     <Center ref={meshRef} position={position}>
       <group>
-        {/* Card background */}
-        <mesh>
-          <boxGeometry args={[1.4, 1.4, 0.25]} />
-          <meshStandardMaterial
-            color={isSelected ? '#ff6b6b' : hovered ? hoverColor : '#45b7d1'}
-            emissive={isSelected ? '#ff3b3b' : hovered ? hoverColor : '#1e5f74'}
-            emissiveIntensity={isSelected ? 0.6 : hovered ? 0.35 : 0.2}
+        {/* Card background - Glassy look */}
+        <RoundedBox args={[1.5, 1.5, 0.3]} radius={0.2} smoothness={4}>
+          <meshPhysicalMaterial
+            color={isSelected ? '#ff6b6b' : hovered ? hoverColor : '#ffffff'}
+            transmission={0.6}
+            thickness={0.5}
+            roughness={0.1}
+            metalness={0.1}
+            clearcoat={1}
+            clearcoatRoughness={0.1}
           />
-        </mesh>
+        </RoundedBox>
+
+        {/* Border/Edge */}
+        <RoundedBox args={[1.55, 1.55, 0.28]} radius={0.2} smoothness={4}>
+          <meshStandardMaterial color={hoverColor} wireframe={false} transparent opacity={0.3} />
+        </RoundedBox>
+
         {/* Hover ring */}
-        <mesh ref={ringRef} position={[0, 0, 0.15]}>
-          <ringGeometry args={[0.95, 1.0, 32]} />
-          <meshBasicMaterial color={hoverColor} transparent opacity={0.7} />
+        <mesh ref={ringRef} position={[0, 0, 0.2]}>
+          <ringGeometry args={[1.0, 1.1, 64]} />
+          <meshBasicMaterial color={hoverColor} transparent opacity={0.8} side={THREE.DoubleSide} />
         </mesh>
+
         {/* Dwell progress ring */}
-        <mesh ref={progressRingRef} position={[0, 0, 0.16]}>
-          <ringGeometry args={[1.1, 1.2, 32]} />
-          <meshBasicMaterial color="#00ff00" transparent opacity={0.8} />
+        <mesh ref={progressRingRef} position={[0, 0, 0.22]}>
+          <ringGeometry args={[1.2, 1.35, 64]} />
+          <meshBasicMaterial color="#00ff00" transparent opacity={0.9} side={THREE.DoubleSide} />
         </mesh>
+
         {/* Letter */}
-        <Text fontSize={0.9} color="white" anchorX="center" anchorY="middle" position={[0, 0, 0.14]}>
+        <Text
+          fontSize={0.8}
+          color="#1a1a1a" // Dark text for better contrast
+          anchorX="center"
+          anchorY="middle"
+          position={[0, 0, 0.21]}
+        >
           {letter}
         </Text>
       </group>
@@ -103,19 +126,23 @@ const Letter = ({ letter, position, hovered, isSelected, isInAssembly, theme, dw
 
 // Assembly zone component
 const AssemblyZone = ({ children }) => {
-  const meshRef = useRef();
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.material.opacity = 0.3 + Math.sin(state.clock.elapsedTime * 2) * 0.08;
-    }
-  });
   return (
-    <group position={[0, -2, 0]}>
-      <mesh ref={meshRef}>
-        <boxGeometry args={[8, 1, 2]} />
-        <meshStandardMaterial color="#9b59b6" transparent opacity={0.3} emissive="#9b59b6" emissiveIntensity={0.1} />
+    <group position={[0, -3, 0]}>
+      <mesh position={[0, 0, -0.5]}>
+        <boxGeometry args={[8, 1.5, 0.5]} />
+        <meshStandardMaterial color="#ffffff" transparent opacity={0.1} />
       </mesh>
-      <group position={[-3, 0.7, 0]}>{children}</group>
+      {/* Slots visual */}
+      <group position={[-3, 0, 0]}>
+        {/* Markers for where letters go */}
+        {[0, 1.5, 3, 4.5, 6].map(x => (
+          <mesh key={x} position={[x, 0, -0.1]} rotation={[Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[1.2, 1.2]} />
+            <meshBasicMaterial color="white" transparent opacity={0.1} />
+          </mesh>
+        ))}
+      </group>
+      <group position={[-3, 0, 0]}>{children}</group>
     </group>
   );
 };
@@ -124,52 +151,53 @@ const AssemblyZone = ({ children }) => {
 const DeleteZone = ({ onDelete, dwellProgress = 0 }) => {
   const meshRef = useRef();
   const progressRingRef = useRef();
-  
+
   useFrame((state) => {
     if (meshRef.current) {
-      meshRef.current.material.opacity = 0.4 + Math.sin(state.clock.elapsedTime * 3) * 0.1;
       const scale = 1 + Math.sin(state.clock.elapsedTime * 4) * 0.05;
       meshRef.current.scale.set(scale, scale, scale);
     }
-    
+
     // Update progress ring
     if (progressRingRef.current) {
       progressRingRef.current.visible = dwellProgress > 0;
       if (dwellProgress > 0) {
         const angle = (dwellProgress / 100) * Math.PI * 2;
         progressRingRef.current.geometry.dispose();
-        progressRingRef.current.geometry = new THREE.RingGeometry(1.1, 1.3, 32, 1, 0, angle);
+        progressRingRef.current.geometry = new THREE.RingGeometry(1.1, 1.3, 64, 1, 0, angle);
+        progressRingRef.current.rotation.z = -Math.PI / 2;
       }
     }
   });
 
   return (
-    <group position={[0, -4, 0]}>
+    <group position={[0, -5, 0]}>
       <mesh ref={meshRef}>
-        <boxGeometry args={[2, 1, 0.3]} />
-        <meshStandardMaterial color="#e74c3c" emissive="#e74c3c" emissiveIntensity={0.3} transparent opacity={0.4} />
+        <capsuleGeometry args={[0.5, 2, 4, 8]} rotation={[0, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#ff4757" emissive="#ff4757" emissiveIntensity={0.4} />
       </mesh>
       {/* Progress ring for delete */}
-      <mesh ref={progressRingRef} position={[0, 0, 0.2]}>
-        <ringGeometry args={[1.1, 1.3, 32]} />
-        <meshBasicMaterial color="#ff0000" transparent opacity={0.8} />
+      <mesh ref={progressRingRef} position={[0, 0, 0.6]}>
+        <ringGeometry args={[1.1, 1.3, 64]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
       </mesh>
-      <Text fontSize={0.4} color="white" anchorX="center" anchorY="middle" position={[0, 0, 0.2]}>
-        🗑️ DELETE
+      <Text fontSize={0.4} color="white" anchorX="center" anchorY="middle" position={[0, 0, 0.6]}>
+        DELETE
       </Text>
     </group>
   );
 };
 
-// Hand cursor - simplified without pinch ripple
+// Hand cursor
 const HandCursor = () => {
   const groupRef = useRef();
   const { getFingerTipPosition, isHandDetected } = useGame();
 
-  useFrame((state, delta) => {
+  useFrame(() => {
     const fingerPos = getFingerTipPosition();
     if (groupRef.current) {
       if (fingerPos) {
+        // Smooth lerp could be added here for even smoother cursor
         groupRef.current.position.set(fingerPos.x, fingerPos.y, fingerPos.z);
         groupRef.current.visible = isHandDetected;
       } else {
@@ -181,9 +209,10 @@ const HandCursor = () => {
   return (
     <group ref={groupRef}>
       <mesh>
-        <sphereGeometry args={[0.11]} />
-        <meshStandardMaterial color="#e74c3c" emissive="#e74c3c" emissiveIntensity={0.7} transparent opacity={0.9} />
+        <sphereGeometry args={[0.15]} />
+        <meshStandardMaterial color="#00ff00" emissive="#00ff00" emissiveIntensity={1} transparent opacity={0.8} />
       </mesh>
+      <pointLight color="#00ff00" intensity={2} distance={3} />
     </group>
   );
 };
@@ -213,26 +242,34 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
   const [sparkles, setSparkles] = useState([]);
   const playPopSound = useAudio('/sounds/pop.mp3', 0.5);
 
-  const DWELL_TIME = 2000; // milliseconds to confirm selection (increased from 1500ms)
-  const DELETE_DWELL_TIME = 1500; // milliseconds to delete last letter
-  const HOVER_RADIUS = 1.5; // distance threshold for hover detection  // Initialize letters for the current word
+  const DWELL_TIME = 1200; // Slightly faster selection
+  const DELETE_DWELL_TIME = 1000;
+  const HOVER_RADIUS = 1.5;
+
+  // Initialize letters for the current word
   useEffect(() => {
     if (currentWord) {
       const wordLetters = currentWord.split('');
       const availableLetters = [...wordLetters];
-      const randomLetters = ['X', 'Y', 'Z', 'Q', 'W', 'R', 'T'];
-      const extraLetters = randomLetters.slice(0, Math.max(0, 8 - wordLetters.length));
+      const randomLetters = ['X', 'Y', 'Z', 'Q', 'W', 'R', 'T', 'S', 'M', 'P'];
+      // Add more distractors for higher levels
+      const extraCount = Math.max(3, 8 - wordLetters.length + Math.floor(level / 2));
+      const extraLetters = randomLetters.slice(0, extraCount);
       availableLetters.push(...extraLetters);
+
       const shuffledLetters = availableLetters
         .sort(() => Math.random() - 0.5)
         .map((letter, index) => {
+          // Better distribution layout
+          const col = index % 4;
+          const row = Math.floor(index / 4);
           const pos = [
-            (index % 4 - 1.5) * 2,
-            Math.floor(index / 4) * 2 + 1,
+            (col - 1.5) * 1.6 + (Math.random() - 0.5) * 0.2, // Even tighter horizontal
+            row * 1.6 + 0.5 + (Math.random() - 0.5) * 0.2,   // Start lower (0.5 instead of 1.5), tighter vertical
             0,
           ];
           return {
-            id: `${letter}-${index}`,
+            id: `${letter}-${index}-${Date.now()}`,
             letter,
             position: pos,
             originalPosition: pos,
@@ -246,15 +283,15 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
       setHoverStartTime(null);
       setDwellProgress(0);
     }
-  }, [currentWord, clearAssembly, setHoveredLetter, setHoverStartTime, setDwellProgress]);
+  }, [currentWord, level, clearAssembly, setHoveredLetter, setHoverStartTime, setDwellProgress]);
 
   const triggerSparkles = (position) => {
-    const newSparkles = Array.from({ length: 5 }, () => ({
+    const newSparkles = Array.from({ length: 8 }, () => ({
       id: Math.random(),
       position: [
-        position[0] + (Math.random() - 0.5) * 0.5,
-        position[1] + (Math.random() - 0.5) * 0.5,
-        position[2] + (Math.random() - 0.5) * 0.5,
+        position[0] + (Math.random() - 0.5) * 0.8,
+        position[1] + (Math.random() - 0.5) * 0.8,
+        position[2] + (Math.random() - 0.5) * 0.8,
       ],
     }));
     setSparkles((s) => [...s, ...newSparkles]);
@@ -263,7 +300,6 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
   // Dwell-time hover detection and selection logic
   useFrame((state, delta) => {
     if (!isHandDetected) {
-      // Reset hover state when hand is not detected
       if (hoveredLetter) {
         setHoveredLetter(null);
         setHoverStartTime(null);
@@ -290,7 +326,7 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
       const dx = fingerPos.x - letterObj.position[0];
       const dy = fingerPos.y - letterObj.position[1];
       const distance = Math.sqrt(dx * dx + dy * dy);
-      
+
       if (distance < HOVER_RADIUS && distance < minDistance) {
         minDistance = distance;
         closestLetter = letterObj;
@@ -299,87 +335,74 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
 
     // Handle hover state changes
     if (closestLetter && closestLetter.id !== hoveredLetter?.id) {
-      // Started hovering a new letter
       setHoveredLetter(closestLetter);
       setHoverStartTime(Date.now());
       setDwellProgress(0);
     } else if (!closestLetter && hoveredLetter) {
-      // Stopped hovering
-      setHoveredLetter(null);
-      setHoverStartTime(null);
-      setDwellProgress(0);
+      // Check if we are hovering delete zone
+      const deleteZonePos = [0, -4.5, 0];
+      const dx = fingerPos.x - deleteZonePos[0];
+      const dy = fingerPos.y - deleteZonePos[1];
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < 2.0 && assembledWord.length > 0) {
+        if (hoveredLetter?.id !== 'delete-zone') {
+          setHoveredLetter({ id: 'delete-zone' });
+          setHoverStartTime(Date.now());
+          setDwellProgress(0);
+        }
+      } else {
+        setHoveredLetter(null);
+        setHoverStartTime(null);
+        setDwellProgress(0);
+      }
     } else if (closestLetter && hoveredLetter && closestLetter.id === hoveredLetter.id && hoverStartTime) {
-      // Continue hovering the same letter - update dwell progress
+      // Continue hovering the same letter
       const elapsed = Date.now() - hoverStartTime;
       const progress = Math.min(100, (elapsed / DWELL_TIME) * 100);
       setDwellProgress(progress);
 
-      // Selection confirmed when dwell time is reached
       if (progress >= 100) {
-        // Select the letter
         playPopSound();
         triggerSparkles(closestLetter.position);
-        
+
         const newAssemblyLetter = {
           ...closestLetter,
           assemblyIndex: assemblyLetters.length,
           target: [assemblyLetters.length * 1.5, 0, 0],
           position: [...closestLetter.position],
         };
-        
+
         setAssemblyLetters((prev) => [...prev, newAssemblyLetter]);
         addToAssembly({ id: closestLetter.id, letter: closestLetter.letter });
         setLetters((prev) => prev.filter((l) => l.id !== closestLetter.id));
-        
-        // Reset hover state
+
         setHoveredLetter(null);
         setHoverStartTime(null);
         setDwellProgress(0);
       }
-    } else {
-      // No letter hovered, check for delete zone
-      if (assembledWord.length > 0) {
-        const deleteZonePos = [0, -4, 0]; // Match DeleteZone position
-        const dx = fingerPos.x - deleteZonePos[0];
-        const dy = fingerPos.y - deleteZonePos[1];
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        
-        if (distance < 1.5) { // Within delete zone (larger radius for easier targeting)
-          if (hoveredLetter?.id !== 'delete-zone') {
-            setHoveredLetter({ id: 'delete-zone' });
-            setHoverStartTime(Date.now());
-            setDwellProgress(0);
-          } else if (hoverStartTime) {
-            // Continue hovering delete zone
-            const elapsed = Date.now() - hoverStartTime;
-            const progress = Math.min(100, (elapsed / DELETE_DWELL_TIME) * 100);
-            setDwellProgress(progress);
-            
-            // Delete confirmed when dwell time is reached
-            if (progress >= 100) {
-              removeLastFromAssembly();
-              setAssemblyLetters((prev) => prev.slice(0, -1));
-              
-              // Reset hover state
-              setHoveredLetter(null);
-              setHoverStartTime(null);
-              setDwellProgress(0);
-            }
-          }
-        } else if (hoveredLetter?.id === 'delete-zone') {
-          // Left delete zone
-          setHoveredLetter(null);
-          setHoverStartTime(null);
-          setDwellProgress(0);
-        }
+    } else if (hoveredLetter?.id === 'delete-zone' && hoverStartTime) {
+      // Continue hovering delete zone
+      const elapsed = Date.now() - hoverStartTime;
+      const progress = Math.min(100, (elapsed / DELETE_DWELL_TIME) * 100);
+      setDwellProgress(progress);
+
+      if (progress >= 100) {
+        removeLastFromAssembly();
+        setAssemblyLetters((prev) => prev.slice(0, -1));
+        setHoveredLetter(null);
+        setHoverStartTime(null);
+        setDwellProgress(0);
       }
     }
-  });  // Smoothly move assembled letters toward targets (spring-like)
+  });
+
+  // Smoothly move assembled letters toward targets
   useFrame((state, delta) => {
     setAssemblyLetters((prev) =>
       prev.map((al, i) => {
-        const stiffness = 6;
-        const damping = 0.85;
+        const stiffness = 8;
+        const damping = 0.8;
         const target = [i * 1.5, 0, 0];
         const cur = al.position;
         const next = [
@@ -405,10 +428,9 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
             setIsValidated(true);
             setTimeout(() => {
               onLevelComplete();
-            }, 1200);
+            }, 2000);
           } else {
-            setAssemblyLetters([]);
-            clearAssembly();
+            // Wrong word - return letters
             const returnedLetters = assemblyLetters.map((al) => ({
               id: al.id,
               letter: al.letter,
@@ -416,25 +438,30 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
               originalPosition: al.originalPosition,
             }));
             setLetters((prev) => [...prev, ...returnedLetters]);
+            setAssemblyLetters([]);
+            clearAssembly();
           }
           setValidating(false);
-        }, 700);
+        }, 500);
       }
     }
   });
 
   return (
     <>
+      <Environment preset="city" />
+
       {sparkles.map((s) => (
         <Sparkle key={s.id} position={s.position} />
       ))}
+
       {/* Hand cursor */}
       <HandCursor />
 
       {/* Delete Zone */}
       {assembledWord.length > 0 && (
-        <DeleteZone 
-          dwellProgress={hoveredLetter?.id === 'delete-zone' ? dwellProgress : 0} 
+        <DeleteZone
+          dwellProgress={hoveredLetter?.id === 'delete-zone' ? dwellProgress : 0}
         />
       )}
 
@@ -462,20 +489,25 @@ const GameScene = ({ currentWord, level, onLevelComplete, onScoreUpdate, theme }
             hovered={false}
             isSelected={false}
             isInAssembly={true}
+            theme={theme}
           />
         ))}
       </AssemblyZone>
 
-      {/* Success particles effect (unchanged) */}
+      {/* Success particles effect */}
       {isValidated && (
         <group>
-          {[...Array(20)].map((_, i) => (
+          {[...Array(50)].map((_, i) => (
             <mesh
               key={i}
-              position={[(Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10]}
+              position={[
+                (Math.random() - 0.5) * 10,
+                (Math.random() - 0.5) * 10,
+                (Math.random() - 0.5) * 5
+              ]}
             >
-              <sphereGeometry args={[0.05]} />
-              <meshStandardMaterial color="#f1c40f" emissive="#f39c12" emissiveIntensity={0.5} />
+              <sphereGeometry args={[0.1]} />
+              <meshStandardMaterial color="#f1c40f" emissive="#f39c12" emissiveIntensity={2} />
             </mesh>
           ))}
         </group>

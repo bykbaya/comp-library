@@ -1,0 +1,347 @@
+/* MotorhomeCard.css */
+
+.motorhome-card {
+  position: relative;
+  width: 470px;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  outline: none;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.motorhome-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.motorhome-card:focus {
+  outline: 3px solid #758d73;
+  outline-offset: 2px;
+}
+
+/* SVG Cutout Background */
+.card-cutout-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: #758d73;
+  z-index: 1;
+}
+
+.cutout-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Main Card Content */
+.card-content {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  clip-path: polygon(
+    0 0,
+    17% 0,
+    19% 8%,
+    22% 12%,
+    26% 14%,
+    30% 15%,
+    34% 14%,
+    38% 12%,
+    42% 8%,
+    45% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  border-radius: 0 20px 20px 20px;
+}
+
+/* Image Section */
+.image-section {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 0 20px 0 0;
+}
+
+.motorhome-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.motorhome-card:hover .motorhome-image {
+  transform: scale(1.02);
+}
+
+/* Specs Grid */
+.specs-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 20px 24px;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #758d73;
+}
+
+.spec-icon {
+  width: 24px;
+  height: 24px;
+  color: #758d73;
+}
+
+.spec-text {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: #758d73;
+}
+
+/* Model & Pricing Section */
+.model-pricing {
+  padding: 24px 24px 20px;
+  text-align: center;
+}
+
+.model-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.01em;
+}
+
+.pricing-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.price-from {
+  font-size: 12px;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.model-year {
+  font-size: 14px;
+  color: #666666;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Call to Action Button */
+.data-sheet-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 48px);
+  margin: 0 24px 24px;
+  padding: 14px 24px;
+  background: #ffffff;
+  color: #758d73;
+  border: 2px solid #758d73;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(117, 141, 115, 0.2);
+}
+
+.data-sheet-btn:hover {
+  background: #758d73;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(117, 141, 115, 0.3);
+}
+
+.data-sheet-btn:focus {
+  outline: 2px solid #758d73;
+  outline-offset: 2px;
+}
+
+.data-sheet-btn:active {
+  transform: translateY(0);
+}
+
+.arrow-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.data-sheet-btn:hover .arrow-icon {
+  transform: translateX(2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .motorhome-card {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  .image-section {
+    height: 180px;
+  }
+
+  .specs-grid {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .spec-item {
+    min-width: 80px;
+  }
+
+  .spec-text {
+    font-size: 12px;
+  }
+
+  .model-pricing {
+    padding: 20px 20px 16px;
+  }
+
+  .model-name {
+    font-size: 18px;
+  }
+
+  .price {
+    font-size: 24px;
+  }
+
+  .data-sheet-btn {
+    width: calc(100% - 40px);
+    margin: 0 20px 20px;
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .motorhome-card {
+    max-width: 320px;
+    border-radius: 16px;
+  }
+
+  .card-content {
+    border-radius: 0 16px 16px 16px;
+  }
+
+  .image-section {
+    height: 160px;
+    border-radius: 0 16px 0 0;
+  }
+
+  .specs-grid {
+    padding: 14px 16px;
+  }
+
+  .spec-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .model-pricing {
+    padding: 18px 16px 14px;
+  }
+
+  .model-name {
+    font-size: 16px;
+  }
+
+  .price {
+    font-size: 22px;
+  }
+
+  .data-sheet-btn {
+    width: calc(100% - 32px);
+    margin: 0 16px 16px;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .motorhome-card {
+    border: 2px solid #000000;
+  }
+
+  .spec-item,
+  .spec-text {
+    color: #000000;
+  }
+
+  .data-sheet-btn {
+    border-color: #000000;
+    color: #000000;
+  }
+
+  .data-sheet-btn:hover {
+    background: #000000;
+    color: #ffffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .motorhome-card,
+  .motorhome-image,
+  .data-sheet-btn,
+  .arrow-icon {
+    transition: none;
+  }
+
+  .motorhome-card:hover {
+    transform: none;
+  }
+
+  .motorhome-card:hover .motorhome-image {
+    transform: none;
+  }
+
+  .data-sheet-btn:hover {
+    transform: none;
+  }
+
+  .data-sheet-btn:hover .arrow-icon {
+    transform: none;
+  }
+}
